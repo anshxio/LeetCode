@@ -1,14 +1,12 @@
 class Solution {
     public int[] concatWithReverse(int[] nums) {
-        int[] ans = new int[nums.length *2];
-        int k = 0;
-        for(int i = 0; i<nums.length; i++){
-            ans[k++] = nums[i];
-        }
-        for(int i = nums.length-1; i>=0; i--){
-            ans[k++] = nums[i];
-        }
+        int len = nums.length * 2;
+        int[] ans = new int[len];
 
+        for(int i =0; i< len/2; i++){
+            ans[i] = nums[i];
+            ans[len-1-i] = nums[i];
+        }
         return ans;
     }
 }
