@@ -1,25 +1,20 @@
 class Solution {
     public int minCut(String s) {
         int n = s.length();
-        int[] dp = new int[n];
-        Arrays.fill(dp, -1);
-        return solve(0, n, s, dp) - 1;
-    }
-    public int solve(int i, int n, String s, int[] dp) {
-        if (i == n) {
-            return 0;
-        }
-        if (dp[i] != -1) {
-            return dp[i];
-        }
-        int minPart = Integer.MAX_VALUE;
-        for (int j = i; j < n; j++) {
-            if (isPalindrome(i, j, s)) {
-                int cost = 1 + solve(j + 1, n, s, dp);
-                minPart = Math.min(cost, minPart);
+        int[] dp = new int[n+1];
+        Arrays.fill(dp, 0);
+        dp[n] = 0;
+        for (int i = n - 1; i >= 0; i--) {
+            int minPart = Integer.MAX_VALUE;
+            for (int j = i; j < n; j++) {
+                if (isPalindrome(i, j, s)) {
+                    int cost = 1 + dp[j+1];
+                    minPart = Math.min(cost, minPart);
+                }
             }
+            dp[i] = minPart;
         }
-        return dp[i] = minPart;
+        return dp[0] - 1;
     }
     public boolean isPalindrome(int i, int j, String s) {
         while (i < j) {
